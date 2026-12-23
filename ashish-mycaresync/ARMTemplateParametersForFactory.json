@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ashish-mycaresync"
+		},
+		"ls_adb_connection_properties_typeProperties_existingClusterId": {
+			"value": "1222-122658-jtw9wp7f"
+		},
+		"ls_adls_properties_typeProperties_url": {
+			"value": "https://mycaresyncstorage.dfs.core.windows.net/"
+		},
+		"ls_azure_sql_db_properties_typeProperties_server": {
+			"value": "mycaresync-server.database.windows.net"
+		},
+		"ls_azure_sql_db_properties_typeProperties_database": {
+			"value": "sql-db-caresync"
+		},
+		"ls_azure_sql_db_properties_typeProperties_userName": {
+			"value": "Ashish"
+		},
+		"ls_keyvault_properties_typeProperties_baseUrl": {
+			"value": "https://caresynckeyvault8805.vault.azure.net/"
+		},
+		"ls_postgressql_properties_typeProperties_server": {
+			"value": "ep-mute-mode-bidkp0q1-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"ls_postgressql_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"ls_postgressql_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		}
+	}
+}
