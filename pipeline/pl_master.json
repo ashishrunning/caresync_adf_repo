@@ -26,7 +26,7 @@
 				}
 			},
 			{
-				"name": "source to silver postgres_copy1",
+				"name": "source to silver adls",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -59,7 +59,7 @@
 						]
 					},
 					{
-						"activity": "source to silver postgres_copy1",
+						"activity": "source to silver adls",
 						"dependencyConditions": [
 							"Completed"
 						]
