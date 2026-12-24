@@ -51,7 +51,7 @@
 					"isSequential": false,
 					"activities": [
 						{
-							"name": "ingest_from_source_silver_inner",
+							"name": "ingest_from_source_silver_inner_adls",
 							"type": "ExecutePipeline",
 							"dependsOn": [
 								{
@@ -117,7 +117,7 @@
 							"type": "Script",
 							"dependsOn": [
 								{
-									"activity": "ingest_from_source_silver_inner",
+									"activity": "ingest_from_source_silver_inner_adls",
 									"dependencyConditions": [
 										"Failed"
 									]
@@ -153,7 +153,7 @@
 							"type": "Fail",
 							"dependsOn": [
 								{
-									"activity": "ingest_from_source_silver_inner",
+									"activity": "ingest_from_source_silver_inner_adls",
 									"dependencyConditions": [
 										"Failed"
 									]
