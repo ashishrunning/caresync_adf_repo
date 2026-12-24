@@ -1198,6 +1198,23 @@
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
 									}
+								},
+								{
+									"name": "Update Pipeline as fail",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "ingest_from_source_silver_inner",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "Inner pipeline failed ",
+										"errorCode": "500"
+									}
 								}
 							]
 						}
@@ -1259,7 +1276,7 @@
 						}
 					},
 					{
-						"name": "source to silver postgres_copy1",
+						"name": "source to silver adls",
 						"type": "ExecutePipeline",
 						"dependsOn": [],
 						"policy": {
@@ -1292,7 +1309,7 @@
 								]
 							},
 							{
-								"activity": "source to silver postgres_copy1",
+								"activity": "source to silver adls",
 								"dependencyConditions": [
 									"Completed"
 								]
