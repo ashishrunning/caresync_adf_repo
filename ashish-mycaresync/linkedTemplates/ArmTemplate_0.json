@@ -451,6 +451,23 @@
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
 									}
+								},
+								{
+									"name": "update gold pipeline as fail",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "silver_to_gold",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "The gold notebook failed",
+										"errorCode": "500"
+									}
 								}
 							]
 						}
@@ -1102,7 +1119,7 @@
 							"isSequential": false,
 							"activities": [
 								{
-									"name": "ingest_from_source_silver_inner",
+									"name": "ingest_from_source_silver_inner_adls",
 									"type": "ExecutePipeline",
 									"dependsOn": [
 										{
@@ -1168,7 +1185,7 @@
 									"type": "Script",
 									"dependsOn": [
 										{
-											"activity": "ingest_from_source_silver_inner",
+											"activity": "ingest_from_source_silver_inner_adls",
 											"dependencyConditions": [
 												"Failed"
 											]
@@ -1204,7 +1221,7 @@
 									"type": "Fail",
 									"dependsOn": [
 										{
-											"activity": "ingest_from_source_silver_inner",
+											"activity": "ingest_from_source_silver_inner_adls",
 											"dependencyConditions": [
 												"Failed"
 											]
