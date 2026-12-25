@@ -148,7 +148,41 @@
 				"typeProperties": {
 					"variableName": "logic_app_body",
 					"value": {
-						"value": "{\n\"subject\":\"@{variables('email_subject')}\",\n\"email receipient\":\"@{pipeline().globalParameters.email_receipent}\",\n\"body header\":\"@{variables('body_header')}\",\n\"body footer\":\"@{variables('body_footer')}\",\n\"status table\":activity('read all table and status').output.value\n}",
+						"value": "{\n\"subject\":\"@{variables('email_subject')}\",\n\"email receipient\":\"@{pipeline().globalParameters.email_receipent}\",\n\"body header\":\"@{variables('body_header')}\",\n\"body footer\":\"@{variables('body_footer')}\",\n\"status table\":@{activity('read all table and status').output.value}\n}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Send email",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "prepare logic app body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": {
+						"value": "@pipeline().globalParameters.logic_app_url",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "@variables('logic_app_body')",
 						"type": "Expression"
 					}
 				}
