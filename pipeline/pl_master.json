@@ -82,6 +82,35 @@
 						}
 					}
 				}
+			},
+			{
+				"name": "final mail pipeline",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "silver to gold on success",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_send_email",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"adf_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
+					}
+				}
 			}
 		],
 		"annotations": []
