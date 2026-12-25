@@ -1078,7 +1078,8 @@
 			"properties": {
 				"activities": [
 					{
-						"name": "test",
+						"name": "test123",
+						"description": "this is change in name and description",
 						"type": "Copy",
 						"dependsOn": [],
 						"policy": {
