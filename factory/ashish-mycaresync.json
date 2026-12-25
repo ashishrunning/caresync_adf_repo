@@ -1,0 +1,12 @@
+{
+	"name": "ashish-mycaresync",
+	"properties": {
+		"globalParameters": {
+			"email_receipent": {
+				"type": "string",
+				"value": "aashishsambre@gmail.com"
+			}
+		}
+	},
+	"location": "centralindia"
+}
