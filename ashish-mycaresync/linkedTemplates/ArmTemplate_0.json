@@ -1616,7 +1616,7 @@
 			]
 		},
 		{
-			"name": "[concat(parameters('factoryName'), '/TGR_caresync_daily')]",
+			"name": "[concat(parameters('factoryName'), '/tgr_caresync_daily')]",
 			"type": "Microsoft.DataFactory/factories/triggers",
 			"apiVersion": "2018-06-01",
 			"properties": {
@@ -1636,14 +1636,14 @@
 					"recurrence": {
 						"frequency": "Day",
 						"interval": 1,
-						"startTime": "2026-12-25T10:05:00Z",
+						"startTime": "2026-12-25T10:10:00Z",
 						"timeZone": "UTC",
 						"schedule": {
 							"minutes": [
 								0
 							],
 							"hours": [
-								5
+								16
 							]
 						}
 					}
